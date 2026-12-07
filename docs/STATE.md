@@ -5,28 +5,29 @@
 > the session (goal, tree, CI, next). Conventions live in `AGENTS.md`;
 > this file holds only **current facts**.
 
-- **Current (2026-12-07):** Published baseline is still app `1.0.0` and
-  NuGet template `1.0.0`; the prepared candidate is app `1.1.0-beta` and
-  template package `1.1.0`. At the user's direction, both app and generated
-  project now reference Windows App SDK `2.7.0` (current stable; servicing
-  through 2027-04-29). The upgraded x64 Debug build passes with 0 warnings /
-  errors; upgraded x86 and ARM64 Debug builds also pass with 0 warnings /
-  errors, and unit tests pass (391 passed, 1 skipped). The full 22-combination
-  scaffold matrix passed, mirror parity passed (248 files), and the NuGet
-  `1.1.0` candidate installed in an isolated CLI home, scaffolded, built with
-  0 warnings/errors, and passed generated tests (365 passed, 9 skipped). UI
-  smoke passed 9 tests with 1 skipped when run separately from the matrix.
-  The 2.7.0 MSIX dry-run and test-publisher validation pass; publish weight is
-  291.4 MB (+8.7%, within the 10% gate), and the upgraded dependency audit
-  reports no known vulnerable packages. The local host uses SDK `11.0.100`;
-  required .NET 10 GitHub Actions validation remains a release gate. Earlier matrix
-  and consumer checks were against SDK 1.8 and must not be presented as
-  validation of the upgraded candidate. No release tag or NuGet publication
-  has occurred. Startup numbers carry
-  forward because no app-source behavior changed. Visual Studio dialog,
-  Windows 10 minimum-runtime, Narrator, high-contrast/200% scaling,
-  production-signed WACK, and packaged lifecycle evidence remain manual and
-  are dispositioned in `docs/support.md`.
+- **Current (2026-12-07):** Stable remains app `1.0.0` and NuGet template
+  `1.0.0`. The app beta `v1.1.0-beta` is published on GitHub and marked as a
+  prerelease; the matching `templates-v1.1.0` tag exists, but NuGet package
+  `1.1.0` is not published because both the OIDC-issued key and configured
+  fallback key received 403 permission errors. The tag's package install,
+  scaffold, build, and tests passed (365 passed, 9 skipped). Main and tagged
+  .NET 10 template matrix and weight gates passed; MSIX and app-release
+  workflows passed. A workflow-only push initially failed mirror parity
+  because the beta prerelease fix was not yet mirrored; the matching template
+  fix is now in place and the latest main CI passes. At the user's direction,
+  app and generated project reference Windows App SDK `2.7.0` (current stable;
+  servicing through 2027-04-29). Local x64 Debug build passes with 0 warnings /
+  errors; x86 and ARM64 Debug builds also pass, and unit tests pass (391
+  passed, 1 skipped). Mirror parity passed (248 files), UI smoke passed 9
+  tests with 1 skipped when run separately from the matrix, and the 2.7.0
+  MSIX dry-run/test-publisher validation passed. Publish weight is 291.4 MB
+  (+8.7%, within the 10% gate); dependency audit found no known vulnerable
+  packages. Local validation used SDK `11.0.100`; .NET 10 GitHub Actions
+  results are recorded in the v1.1 plan. Startup numbers carry forward
+  because no app-source behavior changed. Visual Studio dialog, Windows 10
+  minimum-runtime, Narrator, high-contrast/200% scaling, production-signed
+  WACK, and packaged lifecycle evidence remain manual and are dispositioned
+  in `docs/support.md`.
 - **Historical session (2026-10-30):** created `docs/ROADMAP.md` as the
   authoritative staged plan from v1.1.0 through v2.0.0; removed superseded
   `V0.1.0-ADVANCED-PLAN.md` through `V1.0-ADVANCED-PLAN.md`. Baseline build
@@ -45,14 +46,16 @@
   template numbers; its manual evidence and release follow-ups were recorded
   in the then-current plan. This historical snapshot is superseded by the
   v1.1 candidate status at the top of this file.
-- **Published version:** latest published app and template remain `1.0.0`
-  (`v1.0.0` and `templates-v1.0.0`); the prepared `1.1.0-beta` /
-  `1.1.0` candidate is recorded above.
+- **Published versions:** latest stable app and template remain `1.0.0`
+  (`v1.0.0` and `templates-v1.0.0`); the GitHub beta app release is
+  `v1.1.0-beta`. NuGet `1.1.0` publication is blocked as recorded above.
 - **Tags (pushed):** `v0.0.28-beta` (release.yml -> beta channel, GitHub release published with phase notes + assets); `templates-v0.4.0` (templates-publish -> NuGet 0.4.0 live, GitHub release with template notes); `beta` branch moved to `v0.0.28-beta`.
 - **CI health (release):** Release workflow success, templates-publish success, tag-triggered full matrix success (17m40s) on the release commit.
 - **Tags (pushed):** `v0.0.27-beta` (release.yml -> beta channel, CI building); `templates-v0.3.12` (templates-publish -> NuGet, CI publishing); `beta` branch moved to `v0.0.27-beta`.
-- **Candidate branch:** `main` contains the prepared app `1.1.0-beta` /
-  template `1.1.0` candidate; refresh remote refs before release actions.
+- **Release refs:** `main` contains the candidate plus workflow fixes;
+  `v1.1.0-beta` and `templates-v1.1.0` point at the validated release commit.
+  After NuGet access is repaired, rerun `templates-publish.yml` on `main` with
+  `version=1.1.0`; do not recreate or move the existing tags.
 - **CI health (this session, local, v1.0):** build 0/0, tests 390+1 (incl. channel-agnostic migration test + stable-default assert at `1.0.0`), parity OK (249: V1.0 + 3 kit-draft exclusions both copies, 3 shots overwritten + tour strip mirrored, `demo.gif` deleted both trees),
   FULL 22-combo matrix PASSED (guards + auth + slnx axes; init-template Validate negatives),
   presets 5/5 scaffold + build 0/0 + production tests 364+9 green + version-reset re-proven (local pack, temp cleaned),
