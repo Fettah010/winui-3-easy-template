@@ -78,3 +78,13 @@ jobs:
           }
           if ([string]::IsNullOrWhiteSpace($key)) { throw "No NuGet credentials: OIDC login failed and NUGET_API_KEY is not configured." }
           dotnet nuget push $pkg.FullName --api-key $key --source https://api.nuget.org/v3/index.json --skip-duplicate
+          $pushExitCode = $LASTEXITCODE
+          # A successful OIDC exchange can still yield a key without this package's push permission.
+          if ($pushExitCode -ne 0 -and
+              -not [string]::IsNullOrWhiteSpace($env:FALLBACK_API_KEY) -and
+              $env:FALLBACK_API_KEY -ne $key) {
+            Write-Host "OIDC-issued key was rejected; trying the distinct configured NUGET_API_KEY fallback."
+            dotnet nuget push $pkg.FullName --api-key $env:FALLBACK_API_KEY --source https://api.nuget.org/v3/index.json --skip-duplicate
+            $pushExitCode = $LASTEXITCODE
+          }
+          if ($pushExitCode -ne 0) { throw "NuGet push failed with exit code $pushExitCode." }
