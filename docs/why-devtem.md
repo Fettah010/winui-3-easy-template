@@ -11,7 +11,7 @@ data layer, logging facade + Diagnostics page, crash-reporting veneer,
 deep-link protocol + single instance, and a release pipeline (GitHub +
 Store submit) — each behind a scaffold flag, proven by a 22-combo matrix.
 
-## Head-to-head (summary of `docs/ROADMAP.md` §2, Oct 2026)
+## Head-to-head (reviewed Oct 2026)
 
 | Capability | DevTem | TemplateStudio | Official WASDK | DevWinUI | egvijayanand |
 | --- | --- | --- | --- | --- | --- |

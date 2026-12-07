@@ -4,8 +4,52 @@ All notable changes to DevTem-WinUI 3. `release.yml` sources the GitHub
 release notes from the matching section below (falls back to a stub when
 the version is missing, and fails when the tag disagrees with the csproj).
 
+## [1.1.0-beta] - 2026-12-07
 
+Reliability, consumer-evidence, and framework-servicing refresh. The
+Windows App SDK runtime dependency changed; no app-source features, scaffold
+flags, or defaults changed.
 
+### Upgraded
+
+- Replaced Windows App SDK `1.8.260804001` with `2.7.0` in the reference app
+  and generated template. Microsoft lists 2.7.0 as the current stable release,
+  serviced through 2027-04-29. No unrelated package upgrades were included.
+
+### Fixed and clarified
+
+- Corrected the root README's distribution-guide link and added a mirrored
+  regression test for unresolved relative links in repository, package, and
+  generated-project READMEs.
+- Matched the NuGet package fallback version and package README to the 1.1.0
+  release line; added an evidence-based support matrix with known limitations.
+
+### Verified
+
+- Windows App SDK 2.7.0 Debug x64 build: 0 warnings, 0 errors.
+- Debug x86 and ARM64 builds against Windows App SDK 2.7.0: 0 warnings,
+  0 errors.
+- Unit tests against the upgraded dependency: 391 passed, 1 skipped.
+- Full 22-combination scaffold matrix and mirror parity passed (248 files).
+- UI smoke passed (9 passed, 1 skipped) when run separately from the matrix.
+- NuGet `1.1.0` candidate installed, scaffolded, and built with 0 warnings and
+  0 errors; generated-project tests passed (365 passed, 9 skipped).
+- MSIX staging dry-run and validation passed with a test publisher; publish
+  weight is 291.4 MB (+8.7% vs. the 268.2 MB baseline), within the existing
+  10% jump gate.
+- The upgraded dependency vulnerability audit reported no known vulnerable
+  packages.
+
+### Remaining validation
+
+- GitHub Actions validation with the workflow's .NET 10 SDK and the
+  tag-triggered release workflows are the required release gates. Local
+  validation used SDK `11.0.100` and does not replace them.
+- Windows 10 runtime, Narrator, high-contrast, 200% scaling, Visual Studio New
+  Project screenshots, production-signing WACK, and packaged install/update/
+  uninstall remain manual evidence items. See [`docs/support.md`](docs/support.md).
+- No P0/P1 report was present in the repository's public issues or Discussions;
+  no independent NuGet feedback or direct consumer reports were available.
 
 ## [1.0.0] - 2026-10-15
 

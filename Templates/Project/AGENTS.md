@@ -18,6 +18,17 @@ Doc map: `AGENTS.md` conventions (stable) · `docs/STATE.md` current facts
 `docs/WORKFLOW.md` definition-of-done per change type (incl. release runbook) ·
 `docs/DECISIONS.md` why things are the way they are.
 
+## Roadmap scope
+
+- Treat the generated app's local instructions and the user's request as the
+  task scope. Do not assume the DevTem maintainer roadmap applies to this app.
+- Work only on the task the user authorized; a roadmap item or suggestion is
+  not permission to widen the task.
+- Before implementation, identify the affected app, tests, docs, and release
+  surfaces. Follow this project's workflow and verification instructions.
+- Keep project guidance practical for downstream maintainers. Do not add
+  DevTem maintainer-only state, release plans, or private operational notes.
+
 ## What this is
 
 **DevTem-WinUI 3** — a ready-to-use template for **WinUI 3** desktop apps.

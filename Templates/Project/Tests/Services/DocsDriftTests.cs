@@ -109,6 +109,51 @@ public class DocsDriftTests
         Assert.IsEmpty(offenders, "README names pages that do not exist: " + string.Join(" | ", offenders));
     }
 
+    [TestMethod]
+    public void Readmes_RelativeLinksResolve()
+    {
+        string? root = FindRepoRoot();
+        Assert.IsNotNull(root, "Could not locate repo root (no .sln found walking up).");
+        string[] readmes =
+        [
+            Path.Combine(root!, "README.md"),
+            Path.Combine(root!, "Packaging", "DevTem.Templates", "README.md"),
+            Path.Combine(root!, "Templates", "Project", "README.md")
+        ];
+        var offenders = new List<string>();
+        foreach (string readme in readmes.Where(File.Exists))
+        {
+            string text = File.ReadAllText(readme);
+            foreach (Match match in Regex.Matches(
+                text,
+                @"!?\[[^\]]*\]\((?<target>[^)\s]+)(?:\s+[^)]*)?\)"))
+            {
+                string target = match.Groups["target"].Value.Trim('<', '>');
+                if (Uri.TryCreate(target, UriKind.Absolute, out _))
+                    continue;
+
+                string relativePath = target.Split('#', '?')[0];
+                if (string.IsNullOrWhiteSpace(relativePath))
+                    continue;
+
+                relativePath = Uri.UnescapeDataString(relativePath)
+                    .Replace('/', Path.DirectorySeparatorChar);
+                string resolved = Path.GetFullPath(Path.Combine(
+                    Path.GetDirectoryName(readme)!,
+                    relativePath));
+                if (!File.Exists(resolved) && !Directory.Exists(resolved))
+                {
+                    offenders.Add(
+                        Path.GetRelativePath(root!, readme) + ": " + target);
+                }
+            }
+        }
+
+        Assert.IsEmpty(
+            offenders,
+            "README relative links do not resolve: " + string.Join(" | ", offenders));
+    }
+
     private static HashSet<string> MentionedPages(string text)
     {
         var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);

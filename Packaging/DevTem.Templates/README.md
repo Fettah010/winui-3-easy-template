@@ -11,9 +11,12 @@ in the terminal or Visual Studio's New Project dialog (same engine).
 dotnet new install DevTem.Templates
 ```
 
-**Requirements:** Windows 10 version 19041+ to run scaffolds · [.NET 10
-SDK](https://dotnet.microsoft.com/download) to build · Visual Studio 2026
-(18.x) recommended for the designer and the New Project dialog.
+**Requirements:** Windows 10 version 19041+ as the generated app's declared
+target · [.NET 10 SDK](https://dotnet.microsoft.com/download) to build ·
+Visual Studio 2026 (18.x) recommended for the designer and the New Project
+dialog. The template pins Windows App SDK 2.7.0.
+See the [support matrix and known limitations](https://github.com/Fettah010/winui-3-easy-template/blob/main/docs/support.md)
+for the exact evidence and remaining manual checks.
 
 ![DevTem home page — welcome card, status, feature overview](https://raw.githubusercontent.com/Fettah010/winui-3-easy-template/main/docs/screenshots/home.png)
 
@@ -92,14 +95,14 @@ Every scaffold ships with accessible names on all controls (localized, so
 they follow language switches), heading levels on titles and section
 captions, polite status announcements with assertive error interruptions,
 and a keyboard map — all enforced by `Tests/Services/A11yAuditTests.cs` in
-your copy. Details: `docs/accessibility.md`.
+your copy. Details: [accessibility contract and manual verification status](https://github.com/Fettah010/winui-3-easy-template/blob/main/Templates/Project/docs/accessibility.md).
 
 ### Telemetry
 
 Zero usage telemetry ships. If you want product analytics, the envelope
-choice is Sentry (already in your graph via crash reporting): see
-`docs/feature-guides/telemetry-sample.md` for the privacy posture and a
-drop-in, toggle-gated sample. No keys, endpoints, or calls by default.
+choice is Sentry (already in your graph via crash reporting): see the
+[privacy posture and toggle-gated sample](https://github.com/Fettah010/winui-3-easy-template/blob/main/Templates/Project/docs/feature-guides/telemetry-sample.md).
+No keys, endpoints, or calls by default.
 
 ## `devtem-page` — content pages
 
@@ -125,8 +128,8 @@ dotnet new update --check-only
 dotnet new update
 ```
 
-Template versions ride `templates-v*` tags (currently `0.6.0`, matched with
-the app); per-release notes live on
+Template versions ride `templates-v*` tags (currently `1.1.0`, matched with
+the app's `1.1.0` release line); per-release notes live on
 [GitHub releases](https://github.com/Fettah010/winui-3-easy-template/releases).
 
 ## Links

@@ -16,7 +16,20 @@ first before making changes.
 Doc map: `AGENTS.md` conventions (stable) · `docs/STATE.md` current facts
 (mutable) ·
 `docs/WORKFLOW.md` definition-of-done per change type (incl. release runbook) ·
-`docs/DECISIONS.md` why things are the way they are.
+`docs/DECISIONS.md` why things are the way they are · `docs/ROADMAP.md` staged
+product plan from v1.1.0 through v2.0.0 · `docs/V1.1.0-ADVANCED-PLAN.md`
+v1.1.0 execution scope and gates.
+
+## Roadmap scope
+
+- Use `docs/ROADMAP.md` for the long-range sequence and
+  `docs/V1.1.0-ADVANCED-PLAN.md` for the current v1.1.0 work breakdown.
+- Work only on the milestone or task the user authorized. A roadmap item is a
+  proposal, not permission to implement later milestones or widen the task.
+- Before implementation, identify the affected app, template, NuGet, GitHub
+  template, docs, and release surfaces. Follow `docs/WORKFLOW.md` for gates.
+- Keep common safety guidance aligned with `Templates/Project/AGENTS.md`, but
+  keep repository-only roadmap links and release context out of generated apps.
 
 ## What this is
 

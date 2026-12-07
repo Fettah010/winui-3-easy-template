@@ -5,12 +5,54 @@
 > the session (goal, tree, CI, next). Conventions live in `AGENTS.md`;
 > this file holds only **current facts**.
 
-- **Goal:** v1.0 fully SHIPPED, numbers matched (`v1.0.0` app + `templates-v1.0.0` → NuGet 1.0.0, STABLE channel; work order closed). CI owns the releases (`release.yml` stable channel; `templates-publish` → NuGet 1.0.0). `stable` branch at `v1.0.0`; `beta` stays at `v0.9.0-beta` for the next cycle. Open manuals: Narrator run + HC/200% shots + E5 VS dialog shots; kit sends (marketplace post, awesome-winui PR, video render) belong to the maintainer with the WB-05 drafts. Post-1.0 tracks live in DECISIONS with triggers. Note: remote URL is SSH (`git@github.com:…`) — HTTPS egress is blocked from this machine, port 22 works (flaky, retry loops; first-try throughout this release).
-- **Version:** app `1.0.0` (commit `67985f8`, tag `v1.0.0` pushed; `stable` branch at `v1.0.0`). Template package `1.0.0` (tag `templates-v1.0.0` pushed on the same commit — NuGet chain increasing, latest matches the app per the matched-number rule). Last shipped: app `0.9.0-beta`; templates `0.9.0`.
+- **Current (2026-12-07):** Published baseline is still app `1.0.0` and
+  NuGet template `1.0.0`; the prepared candidate is app `1.1.0-beta` and
+  template package `1.1.0`. At the user's direction, both app and generated
+  project now reference Windows App SDK `2.7.0` (current stable; servicing
+  through 2027-04-29). The upgraded x64 Debug build passes with 0 warnings /
+  errors; upgraded x86 and ARM64 Debug builds also pass with 0 warnings /
+  errors, and unit tests pass (391 passed, 1 skipped). The full 22-combination
+  scaffold matrix passed, mirror parity passed (248 files), and the NuGet
+  `1.1.0` candidate installed in an isolated CLI home, scaffolded, built with
+  0 warnings/errors, and passed generated tests (365 passed, 9 skipped). UI
+  smoke passed 9 tests with 1 skipped when run separately from the matrix.
+  The 2.7.0 MSIX dry-run and test-publisher validation pass; publish weight is
+  291.4 MB (+8.7%, within the 10% gate), and the upgraded dependency audit
+  reports no known vulnerable packages. The local host uses SDK `11.0.100`;
+  required .NET 10 GitHub Actions validation remains a release gate. Earlier matrix
+  and consumer checks were against SDK 1.8 and must not be presented as
+  validation of the upgraded candidate. No release tag or NuGet publication
+  has occurred. Startup numbers carry
+  forward because no app-source behavior changed. Visual Studio dialog,
+  Windows 10 minimum-runtime, Narrator, high-contrast/200% scaling,
+  production-signed WACK, and packaged lifecycle evidence remain manual and
+  are dispositioned in `docs/support.md`.
+- **Historical session (2026-10-30):** created `docs/ROADMAP.md` as the
+  authoritative staged plan from v1.1.0 through v2.0.0; removed superseded
+  `V0.1.0-ADVANCED-PLAN.md` through `V1.0-ADVANCED-PLAN.md`. Baseline build
+  attempted before edits but restore failed with NU1301 (`api.nuget.org` DNS
+  resolution unavailable); no app implementation changes were made. Research checked
+  Microsoft Learn: Windows App SDK 2.6.4 is current stable and 1.8 servicing
+  ended 2026-09-24; .NET 10 support ends 2028-11-14. Re-run the baseline build
+  when NuGet is reachable. Working tree contains documentation changes only.
+- **Historical follow-up (2026-10-30):** updated root and generated-project
+  `AGENTS.md` guidance with milestone scope rules; created
+  `docs/V1.1.0-ADVANCED-PLAN.md` as a plan-only v1.1.0 work breakdown. The
+  required bootstrap build exited 1 without a diagnostic in this invocation;
+  previous detailed output showed NU1301 / `api.nuget.org` DNS failure. No app
+  implementation, version, package, tag, or release changes were made.
+- **Historical goal/status (2026-10-15):** v1.0 shipped with matched app and
+  template numbers; its manual evidence and release follow-ups were recorded
+  in the then-current plan. This historical snapshot is superseded by the
+  v1.1 candidate status at the top of this file.
+- **Published version:** latest published app and template remain `1.0.0`
+  (`v1.0.0` and `templates-v1.0.0`); the prepared `1.1.0-beta` /
+  `1.1.0` candidate is recorded above.
 - **Tags (pushed):** `v0.0.28-beta` (release.yml -> beta channel, GitHub release published with phase notes + assets); `templates-v0.4.0` (templates-publish -> NuGet 0.4.0 live, GitHub release with template notes); `beta` branch moved to `v0.0.28-beta`.
 - **CI health (release):** Release workflow success, templates-publish success, tag-triggered full matrix success (17m40s) on the release commit.
 - **Tags (pushed):** `v0.0.27-beta` (release.yml -> beta channel, CI building); `templates-v0.3.12` (templates-publish -> NuGet, CI publishing); `beta` branch moved to `v0.0.27-beta`.
-- **Branches:** `main` (to push); `beta` tracks v0.0.26-beta until release moves it.
+- **Candidate branch:** `main` contains the prepared app `1.1.0-beta` /
+  template `1.1.0` candidate; refresh remote refs before release actions.
 - **CI health (this session, local, v1.0):** build 0/0, tests 390+1 (incl. channel-agnostic migration test + stable-default assert at `1.0.0`), parity OK (249: V1.0 + 3 kit-draft exclusions both copies, 3 shots overwritten + tour strip mirrored, `demo.gif` deleted both trees),
   FULL 22-combo matrix PASSED (guards + auth + slnx axes; init-template Validate negatives),
   presets 5/5 scaffold + build 0/0 + production tests 364+9 green + version-reset re-proven (local pack, temp cleaned),
@@ -92,7 +134,7 @@
   log-surfaced; P0-4 holds trivially (v0.1.0 changes zero product code). Supersedes
   the 2026-09-23 flame (1451/1715/1964 cold).
 - **Toast post-mortem:** the card Border had `Opacity="0"` while motion targets the card — every toast invisible since introduction (found via installed-app log forensics: checks ran, toasts dropped silently). Fixed + smoke test. "Not installed" lines in the shared log were dev-binary runs; identity line now disambiguates.
-- **CI health (last known):** Local: build 0/0, tests 269+1, parity OK (158), MSIX `-Validate` pass, template matrix green (alloff/noupd/updbasic/msixnone/msixapp/allon + init-template), smoke launch + update-check pass live in isolation. Release asset diet: Portable.zip no longer uploaded (~340MB/28min → ~230MB/~18min expected).
+- **Historical CI health (pre-v1.0):** Local: build 0/0, tests 269+1, parity OK (158), MSIX `-Validate` pass, template matrix green (alloff/noupd/updbasic/msixnone/msixapp/allon + init-template), smoke launch + update-check pass live in isolation. Release asset diet: Portable.zip no longer uploaded (~340MB/28min → ~230MB/~18min expected).
 - **Check-now fix (v0.0.14):** per-service deferred-init guards (one throw can't half-wire the app), busy check button (disabled + "Checking…" until the flow resolves), AppLog breadcrumbs on every update stage + dropped-toast/host warnings. If a check is ever silent again, `Logs/applog-*.log` names the cause.
 - **Tree (v0.2.0, uncommitted):** version-bump M (csproj pair + CITATION + filled
   CHANGELOG `0.2.0-beta`), new `Templates/TabView/` + dormant
@@ -123,10 +165,12 @@
   placeholder-publisher guard (by design). Screenshots re-captured at 0.1.0
   (home/settings/toast + new about.png, 1920px, EN, fresh defaults, pane expanded);
   S1/S2 (200% + HC) stay manual (OS-level display changes, unsafe to automate here).
-- **CI health (last known):** Local: build 0/0, tests 268+1, parity OK (157), MSIX `-Validate` + `-DryRun` (+AppInstaller feed) pass, template matrix green (21 combos incl. init-template scratch), smoke launch + update-check pass live in isolation (full suite flaky on shared desktop — known fragile point).
+- **Historical CI health (pre-v1.0):** Local: build 0/0, tests 268+1, parity OK (157), MSIX `-Validate` + `-DryRun` (+AppInstaller feed) pass, template matrix green (21 combos incl. init-template scratch), smoke launch + update-check pass live in isolation (full suite flaky on shared desktop — known fragile point).
 - **Release pipeline:** `vpk` packs, `Scripts/Invoke-GithubParallelUpload.ps1` uploads (`gh`, one job per asset, 3x retry, markers). Serial `vpk upload github` topped ~1h at ~2-3 Mbps and tripped timeouts; parallel lands ~11 min. See DECISIONS + AGENTS gotcha 5.
 - **Update UX (v0.0.12):** `UpdateDialogService` = toasts (checking/up-to-date/not-installed/error-via-dialog) + native `ContentDialog` (available/download-progress/ready); 30s check timeout + unpackaged short-circuit (no infinite checking); legacy `UpdatePopup` overlay kept wired but hidden. First-run wizard never auto-opens (installer owns setup); `ShouldShowSetupWizard()` retired to false; parity guard manifest dropped to `@()` for that file.
-- **Next:** packaged proof on a kit machine (WACK still manual).
+- **Next:** finish compatibility checks against Windows App SDK 2.7.0, refresh
+  package metadata and evidence docs, inspect the final tree, then require
+  green pushed CI before tagging or publishing.
 - **Nav fix, round 5 — overlay, RELEASING as 0.0.26-beta:** frame captures proved the inline
   push desyncs (page laid out half-growth off mid-slide, snap + Mica gap after).
   `MainWindow` now `LeftCompact` + closed rail: toggles resize nothing, content
@@ -136,3 +180,11 @@
   at default (NavigationViewExpandedPaneBackground is the knob if it reads wrong).
 
 (End of file - total 14 lines)
+- **2026-12-07 execution:** corrected the root README distribution-guide link,
+  aligned package metadata and readmes to candidate `1.1.0`, published an
+  evidence-based support matrix, added mirrored relative-link regression tests,
+  and recorded verification in the v1.1 execution plan. The user then
+  authorized the sole framework-scope expansion: Windows App SDK 1.8 → 2.7.0.
+  The tree also contains pre-existing uncommitted roadmap/guidance edits and
+  removed superseded plan files; inspect the full diff before any commit. See
+  the current block for upgraded-SDK validation status.
