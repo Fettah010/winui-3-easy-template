@@ -9,7 +9,10 @@
   `1.0.0`. The app beta `v1.1.0-beta` is published on GitHub and marked as a
   prerelease; the matching `templates-v1.1.0` tag exists, but NuGet package
   `1.1.0` is not published because both the OIDC-issued key and configured
-  fallback key received 403 permission errors. The tag's package install,
+  fallback key received 403 permission errors. Stable-promotion metadata is
+  now being prepared on `main`; the README identifies the promotion as in
+  progress rather than claiming the stable app is already available. The
+  tag's package install,
   scaffold, build, and tests passed (365 passed, 9 skipped). Main and tagged
   .NET 10 template matrix and weight gates passed; MSIX and app-release
   workflows passed. A workflow-only push initially failed mirror parity
@@ -28,6 +31,10 @@
   minimum-runtime, Narrator, high-contrast/200% scaling, production-signed
   WACK, and packaged lifecycle evidence remain manual and are dispositioned
   in `docs/support.md`.
+- **Next:** follow [the v1.1.0 stable release plan](V1.1.0-STABLE-RELEASE-PLAN.md).
+  First resolve NuGet Trusted Publishing/API-key permissions; do not create
+  the plain stable app tag until the matched NuGet `1.1.0` package is
+  published and verified.
 - **Historical session (2026-10-30):** created `docs/ROADMAP.md` as the
   authoritative staged plan from v1.1.0 through v2.0.0; removed superseded
   `V0.1.0-ADVANCED-PLAN.md` through `V1.0-ADVANCED-PLAN.md`. Baseline build
@@ -171,9 +178,10 @@
 - **Historical CI health (pre-v1.0):** Local: build 0/0, tests 268+1, parity OK (157), MSIX `-Validate` + `-DryRun` (+AppInstaller feed) pass, template matrix green (21 combos incl. init-template scratch), smoke launch + update-check pass live in isolation (full suite flaky on shared desktop — known fragile point).
 - **Release pipeline:** `vpk` packs, `Scripts/Invoke-GithubParallelUpload.ps1` uploads (`gh`, one job per asset, 3x retry, markers). Serial `vpk upload github` topped ~1h at ~2-3 Mbps and tripped timeouts; parallel lands ~11 min. See DECISIONS + AGENTS gotcha 5.
 - **Update UX (v0.0.12):** `UpdateDialogService` = toasts (checking/up-to-date/not-installed/error-via-dialog) + native `ContentDialog` (available/download-progress/ready); 30s check timeout + unpackaged short-circuit (no infinite checking); legacy `UpdatePopup` overlay kept wired but hidden. First-run wizard never auto-opens (installer owns setup); `ShouldShowSetupWizard()` retired to false; parity guard manifest dropped to `@()` for that file.
-- **Next:** finish compatibility checks against Windows App SDK 2.7.0, refresh
-  package metadata and evidence docs, inspect the final tree, then require
-  green pushed CI before tagging or publishing.
+- **Superseded next-step note (pre-v1.1 execution):** compatibility checks,
+  package metadata, evidence documentation, and pushed CI were completed for
+  the beta candidate; stable promotion remains tracked in
+  `docs/V1.1.0-STABLE-RELEASE-PLAN.md`.
 - **Nav fix, round 5 — overlay, RELEASING as 0.0.26-beta:** frame captures proved the inline
   push desyncs (page laid out half-growth off mid-slide, snap + Mica gap after).
   `MainWindow` now `LeftCompact` + closed rail: toggles resize nothing, content

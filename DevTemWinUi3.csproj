@@ -18,10 +18,9 @@
     <Version>1.1.0</Version>
     <AssemblyVersion>1.1.0.0</AssemblyVersion>
     <FileVersion>1.1.0.0</FileVersion>
-    <!-- Product version shown by Windows; carries the channel suffix for beta
-         builds (e.g. 0.0.5-beta) so the app can default to its own channel.
-         Keep in sync: stable releases use the plain version. -->
-    <InformationalVersion>1.1.0-beta</InformationalVersion>
+    <!-- Product version shown by Windows; prerelease builds carry their
+         channel suffix so the app can default to its own update channel. -->
+    <InformationalVersion>1.1.0</InformationalVersion>
     <NoWarn>$(NoWarn);MVVMTK0045</NoWarn>
     <UseXamlCompilerExecutable>false</UseXamlCompilerExecutable>
     <!-- ReadyToRun for Release: pre-compiled managed code shortens cold-start

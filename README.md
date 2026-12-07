@@ -1,8 +1,9 @@
 # DevTem WinUI 3 starter
 
-> **1.1.0-beta** — reliability and consumer-evidence refresh. 1.0.0 remains
-> the latest stable app release. API and template flags are frozen; new options
-> arrive as new values, never renames. Install with
+> **1.1.0 stable promotion in progress** — reliability and consumer-evidence
+> refresh. The 1.0.0 app remains the latest stable release until the matched
+> NuGet package and app release checks pass. API and template flags are frozen;
+> new options arrive as new values, never renames. Install with
 > `dotnet new install DevTem.Templates` (this package IS the Visual Studio
 > channel — File → New → Project, no VSIX),
 > scaffold with `dotnet new devtem-winui`, and ship. Showcase: the screenshots
@@ -25,7 +26,7 @@ It is built for teams that want a real app shell instead of a blank canvas: **MV
 ## Contents
 
 - [Install the template](#install-the-template) · [Requirements](#requirements) · [Support and limitations](docs/support.md) · [Screenshots](#screenshots)
-- [Why DevTem](#why-devtem) · [What ships out of the box](#what-ships-out-of-the-box) · [What's new in 1.1.0-beta](#whats-new-in-110-beta)
+- [Why DevTem](#why-devtem) · [What ships out of the box](#what-ships-out-of-the-box) · [What's new in 1.1.0](#whats-new-in-110)
 - [Starter presets](#starter-presets) · [Pages](#pages-from-030) · [Ship it](#ship-it) · [Identity & notifications](#identity--notifications)
 - [Run this repo locally](#run-this-repo-locally) · [FAQ](#faq) · [Repository layout](#repository-layout)
 
@@ -109,7 +110,7 @@ the flags, and each scaffold records its picks in a generated
 
 ![Settings page — theme, language, update channel, test toast, tray](docs/screenshots/settings.png)
 
-## What's new in 1.1.0-beta
+## What's new in 1.1.0
 
 - Consumer review found no P0/P1 report in the available public feedback; no
   independent NuGet feedback or direct consumer reports were available.
@@ -119,7 +120,7 @@ the flags, and each scaffold records its picks in a generated
 - Upgraded the app and generated template to Windows App SDK 2.7.0, the
   current stable release; Microsoft's servicing table lists support through
   2027-04-29.
-- The NuGet package metadata and readme now use the matched 1.1.0 release line;
+- The NuGet package metadata and readme use the matched 1.1.0 release line;
   no scaffold flags or defaults changed.
 
 ## What's new in 1.0.0

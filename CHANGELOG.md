@@ -4,11 +4,14 @@ All notable changes to DevTem-WinUI 3. `release.yml` sources the GitHub
 release notes from the matching section below (falls back to a stub when
 the version is missing, and fails when the tag disagrees with the csproj).
 
-## [1.1.0-beta] - 2026-12-07
+## [1.1.0] - Unreleased
 
 Reliability, consumer-evidence, and framework-servicing refresh. The
 Windows App SDK runtime dependency changed; no app-source features, scaffold
 flags, or defaults changed.
+
+The beta release remains available as historical prerelease artifacts. The
+stable app tag follows successful NuGet publication and consumer verification.
 
 ### Upgraded
 
@@ -42,8 +45,8 @@ flags, or defaults changed.
 
 ### Remaining validation
 
-- GitHub Actions validation with the workflow's .NET 10 SDK and the
-  tag-triggered release workflows are the required release gates. Local
+- GitHub Actions validation with the workflow's .NET 10 SDK and the stable
+  tag-triggered release workflows are required release gates. Local
   validation used SDK `11.0.100` and does not replace them.
 - Windows 10 runtime, Narrator, high-contrast, 200% scaling, Visual Studio New
   Project screenshots, production-signing WACK, and packaged install/update/
