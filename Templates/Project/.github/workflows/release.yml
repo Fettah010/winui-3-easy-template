@@ -162,7 +162,9 @@ jobs:
             Publish      = $true
             Tag          = $env:TAG
           }
-          if ($env:PRERELEASE -eq "true") { $releaseArgs["PreRelease"] = $true }
+          if ($env:PRERELEASE -eq "true" -or $env:CHANNEL -in @("beta", "alpha")) {
+            $releaseArgs["PreRelease"] = $true
+          }
           & ./Scripts/build-and-release.ps1 @releaseArgs
           if ($LASTEXITCODE -ne 0) { throw "Release script failed with exit code $LASTEXITCODE" }
 
