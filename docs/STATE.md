@@ -5,7 +5,23 @@
 > the session (goal, tree, CI, next). Conventions live in `AGENTS.md`;
 > this file holds only **current facts**.
 
-- **Current (2026-12-07):** Stable remains app `1.0.0` and NuGet template
+- **Current (2026-12-08):** Stable remains app `1.0.0` and the legacy NuGet
+  package `DevTem.Templates` `1.0.0`. The selected 1.1.0 package ID is
+  `DevTemWinUI3.Templates`, a new listing; the old ID remains separate. The
+  local package-ID update passed x64 Debug build (0 warnings/errors), unit
+  tests (391 passed, 1 skipped), mirror parity (248 files), and the full
+  scaffold matrix. Local pack metadata confirmed the new ID and version
+  `1.1.0`; isolated install/scaffold/build and generated tests passed
+  (365 passed, 9 skipped). Workflow YAML/PowerShell checks passed. The active
+  Trusted Publishing policy screenshot shows owner `fettahDev`, the correct
+  repository/workflow, permission to push new packages and versions, and the
+  exact `DevTemWinUI3.Templates` glob. The prior
+  [publish run 47937249077](https://github.com/Fettah010/winui-3-easy-template/actions/runs/47937249077)
+  emitted the wrong legacy ID and both push routes returned 403. The updated
+  source is not yet committed or pushed, so fresh CI and NuGet publication
+  remain pending. Do not create the stable app tag until the new package is
+  published and public consumer validation passes.
+- **Prior candidate validation (2026-12-07):** Stable remains app `1.0.0` and NuGet template
   `1.0.0`. The app beta `v1.1.0-beta` is published on GitHub and marked as a
   prerelease; the matching `templates-v1.1.0` tag exists, but NuGet package
   `1.1.0` is not published because both the OIDC-issued key and configured
@@ -31,10 +47,12 @@
   minimum-runtime, Narrator, high-contrast/200% scaling, production-signed
   WACK, and packaged lifecycle evidence remain manual and are dispositioned
   in `docs/support.md`.
-- **Next:** follow [the v1.1.0 stable release plan](V1.1.0-STABLE-RELEASE-PLAN.md).
-  First resolve NuGet Trusted Publishing/API-key permissions; do not create
-  the plain stable app tag until the matched NuGet `1.1.0` package is
-  published and verified.
+- **Next:** commit and push the validated package-ID update, wait for fresh
+  main CI, then dispatch the NuGet publish workflow for
+  `DevTemWinUI3.Templates` `1.1.0`. Verify the public package with an isolated
+  consumer before updating the README's stable install path or creating the
+  plain `v1.1.0` app tag. Track the remaining gates in
+  [the v1.1.0 stable release plan](V1.1.0-STABLE-RELEASE-PLAN.md).
 - **Historical session (2026-10-30):** created `docs/ROADMAP.md` as the
   authoritative staged plan from v1.1.0 through v2.0.0; removed superseded
   `V0.1.0-ADVANCED-PLAN.md` through `V1.0-ADVANCED-PLAN.md`. Baseline build

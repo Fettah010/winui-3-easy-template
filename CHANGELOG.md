@@ -26,6 +26,8 @@ stable app tag follows successful NuGet publication and consumer verification.
   generated-project READMEs.
 - Matched the NuGet package fallback version and package README to the 1.1.0
   release line; added an evidence-based support matrix with known limitations.
+- The 1.1.0 NuGet package uses the new ID `DevTemWinUI3.Templates`;
+  the previously published `DevTem.Templates` 1.0.0 listing remains separate.
 
 ### Verified
 

@@ -49,7 +49,7 @@ current answer on measured grounds (see `docs/DECISIONS.md`).
 ## Try it
 
 ```powershell
-dotnet new install DevTem.Templates
+dotnet new install DevTemWinUI3.Templates
 dotnet new devtem-winui -n AcmeDesk
 dotnet build -c Debug -p:Platform=x64   # 0 warnings, 0 errors
 dotnet test                             # green

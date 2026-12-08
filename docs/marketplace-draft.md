@@ -24,7 +24,7 @@ DevTem WinUI 3 1.0 is a starter template for real WinUI 3 desktop apps on
   enforced in CI. Template flags frozen at 1.0 (new options arrive as new
   values, never renames).
 
-Install: `dotnet new install DevTem.Templates`, then
+Install: `dotnet new install DevTemWinUI3.Templates`, then
 `dotnet new devtem-winui -n AcmeDesk`. Start at `docs/GETTING-STARTED.md`
 (15 minutes to a renamed, running app). Full comparison:
 `docs/why-devtem.md`. Source: `Fettah010/winui-3-easy-template` (MIT).

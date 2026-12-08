@@ -1,6 +1,6 @@
-# DevTem Templates
+# DevTem WinUI 3 Templates
 
-[![NuGet](https://img.shields.io/nuget/v/DevTem.Templates)](https://www.nuget.org/packages/DevTem.Templates)
+[![NuGet](https://img.shields.io/nuget/v/DevTemWinUI3.Templates)](https://www.nuget.org/packages/DevTemWinUI3.Templates)
 [![License](https://img.shields.io/badge/license-MIT-67ac09)](https://github.com/Fettah010/winui-3-easy-template/blob/main/LICENSE)
 
 `dotnet new` templates for production-ready **WinUI 3 desktop apps** (.NET 10)
@@ -8,7 +8,16 @@ plus an MVVM content-page scaffolder. Install once, scaffold in seconds —
 in the terminal or Visual Studio's New Project dialog (same engine).
 
 ```powershell
-dotnet new install DevTem.Templates
+dotnet new install DevTemWinUI3.Templates
+```
+
+The 1.1.0 package ID is `DevTemWinUI3.Templates`.
+The earlier `DevTem.Templates` 1.0.0 listing is a separate package; uninstall
+it before installing this package to avoid duplicate template identities:
+
+```powershell
+dotnet new uninstall DevTem.Templates
+dotnet new install DevTemWinUI3.Templates
 ```
 
 **Requirements:** Windows 10 version 19041+ as the generated app's declared

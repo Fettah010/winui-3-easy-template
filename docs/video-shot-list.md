@@ -10,7 +10,7 @@
 
 ## Sequence (~60s at 1080p, EN dark, maximized)
 
-1. Terminal: `dotnet new install DevTem.Templates` → `dotnet new devtem-winui -n AcmeDesk` (5s).
+1. Terminal: `dotnet new install DevTemWinUI3.Templates` → `dotnet new devtem-winui -n AcmeDesk` (5s).
 2. `dotnet build -c Debug -p:Platform=x64` → 0 warnings, 0 errors (5s).
 3. Launch: Home page, welcome card (5s).
 4. Settings: theme combo → Dark; language stays English (8s).

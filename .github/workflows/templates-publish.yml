@@ -1,9 +1,10 @@
 name: templates-publish
 
-# Tag templates-vX.Y.Z (cut from green main) packs DevTem.Templates with
-# that version and pushes it to NuGet via Trusted Publishing (OIDC — no API
-# key stored anywhere). One-time setup on nuget.org: Trusted Publishing >
-# Create > package DevTem.Templates, this repo, workflow templates-publish.yml.
+# Tag templates-vX.Y.Z (cut from green main) packs DevTemWinUI3.Templates with
+# that version and pushes it to NuGet via Trusted Publishing (OIDC, with an
+# optional narrowly scoped Actions-secret fallback). One-time setup on
+# nuget.org: Trusted Publishing > Create > package DevTemWinUI3.Templates,
+# this repo, workflow templates-publish.yml.
 # Separate file on purpose: no paths filter, so the tag always publishes.
 
 on:
@@ -29,7 +30,7 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
-      - name: Pack DevTem.Templates
+      - name: Pack DevTemWinUI3.Templates
         shell: pwsh
         run: |
           $version = "${{ inputs.version }}"
@@ -38,14 +39,18 @@ jobs:
           $outDir = Join-Path $env:GITHUB_WORKSPACE "nupkgs"
           dotnet pack (Join-Path $env:GITHUB_WORKSPACE "Packaging/DevTem.Templates") -c Release -p:Version=$version -o $outDir
           if ($LASTEXITCODE -ne 0) { throw "dotnet pack failed." }
-          $pkg = Get-ChildItem (Join-Path $outDir "*.nupkg") | Select-Object -First 1
-          if (-not $pkg) { throw "Pack produced no nupkg in $outDir." }
+          $pkgPath = Join-Path $outDir "DevTemWinUI3.Templates.$version.nupkg"
+          if (-not (Test-Path -LiteralPath $pkgPath)) { throw "Pack did not produce the expected package: $pkgPath" }
+          $pkg = Get-Item -LiteralPath $pkgPath
           Write-Host "Packed: $($pkg.FullName) ($($pkg.Length) bytes)"
       - name: Smoke-test packed templates (install, scaffold, build, test)
         shell: pwsh
         run: |
-          $pkg = Get-ChildItem (Join-Path $env:GITHUB_WORKSPACE "nupkgs/*.nupkg") | Select-Object -First 1
-          if (-not $pkg) { throw "No nupkg found — nothing to smoke-test." }
+          $packages = @(Get-ChildItem (Join-Path $env:GITHUB_WORKSPACE "nupkgs/*.nupkg"))
+          if ($packages.Count -ne 1 -or $packages[0].Name -notmatch '^DevTemWinUI3\.Templates\..+\.nupkg$') {
+            throw "Expected exactly one DevTemWinUI3.Templates package to smoke-test; found: $($packages.Name -join ', ')"
+          }
+          $pkg = $packages[0]
           dotnet new install $pkg.FullName
           if ($LASTEXITCODE -ne 0) { throw "Template install from nupkg failed." }
           $probe = Join-Path $env:RUNNER_TEMP "publish-smoke"

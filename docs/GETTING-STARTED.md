@@ -132,10 +132,14 @@ defaults off and adds Entra ID sign-in when set to `true`):
 
 ```powershell
 dotnet new install .\Templates\Project     # from this repo, or:
-dotnet new install DevTem.Templates::<version>   # versioned NuGet package
+dotnet new install DevTemWinUI3.Templates::<version>   # versioned NuGet package
 dotnet new devtem-winui -n AcmeDesk --displayName "Acme Desk" --company "Acme" `
     --repo "acme/desk-app" --scheme "acme://" --tray false --updates none --database false --http false --health false --logging none --crash false --localization false --tests false --attribution false
 ```
+
+Starting with 1.1.0, the NuGet ID is `DevTemWinUI3.Templates`; the earlier
+`DevTem.Templates` listing remains a separate 1.0.0 package. Uninstall the old
+ID before installing the new one to avoid duplicate template identities.
 
 **Presets (no flag archaeology).** `Scripts/init-profile.ps1` bundles the
 flags into three presets — `minimal` (leanest build), `recommended`

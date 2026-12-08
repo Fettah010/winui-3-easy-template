@@ -59,11 +59,15 @@ trigger CI; verify with `git ls-remote origin`.
 
 Prerequisites (one time, no secrets): on nuget.org go to your account →
 Trusted Publishing → Create, and register a policy for package
-`DevTem.Templates` from this repo + workflow `templates-publish.yml`.
-The first push through that policy also reserves the package ID for you.
-CI (`templates-publish.yml`) authenticates with OIDC — there is no API key
-to create, store, or rotate. (Manual `dotnet nuget push` from your machine
-still needs a classic API key; prefer tags so every release is traceable.)
+`DevTemWinUI3.Templates` from this repo + workflow `templates-publish.yml`.
+The 1.1.0 release starts this new package ID; the earlier
+`DevTem.Templates` 1.0.0 listing remains separate. The first push through
+that policy reserves the new package ID.
+CI (`templates-publish.yml`) uses OIDC as the primary route, so no API key is
+required when Trusted Publishing is configured. An optional narrowly scoped
+`NUGET_API_KEY` Actions secret is supported as a fallback. Manual
+`dotnet nuget push` from your machine still needs a classic API key; prefer
+the workflow so every release is traceable.
 Local dry run before tagging: `dotnet pack Packaging/DevTem.Templates -o
 nupkgs`, then install the file and scaffold once.
 

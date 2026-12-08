@@ -2,7 +2,7 @@
 
 This page describes the evidence available for the DevTem reference app and
 the generated project template. It is not a runtime guarantee for an app after
-its owner changes the generated source. Evidence was reviewed on 2026-12-07;
+its owner changes the generated source. Evidence was reviewed on 2026-12-08;
 manual gates below remain open until their listed evidence is recorded.
 
 ## Platform and architecture
@@ -43,7 +43,7 @@ vulnerable packages; this does not replace runtime or servicing checks.
 
 | Path | Evidence level | Remaining limit |
 | --- | --- | --- |
-| NuGet `DevTem.Templates` / `dotnet new` | Published 1.0.0 package; local 1.1.0 candidate passed install/scaffold/build/tests on Windows App SDK 2.7.0 | Visual Studio's New Project presentation is a separate manual check; the candidate is not yet published |
+| NuGet `DevTemWinUI3.Templates` / `dotnet new` | The 1.0.0 `DevTem.Templates` listing remains historical; the new 1.1.0 package ID is not yet published. Local pack, install, scaffold, build, and tests passed under the new ID on Windows App SDK 2.7.0 | Visual Studio's New Project presentation is a separate manual check |
 | GitHub template | Full 22-combination matrix and mirror parity (248 files) passed on Windows App SDK 2.7.0 | The generated app owner maintains their copy; template updates do not flow into it automatically |
 | Portable / Velopack | x64 installer and stable feed were published for 1.0.0 | A fresh install, update, rollback, and uninstall lifecycle was not repeated for this candidate |
 | `--updates basic` / `none` | Scaffold and build paths are covered by the template matrix | No live GitHub-feed update was exercised in this review |

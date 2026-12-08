@@ -13,7 +13,7 @@
 Adds DevTem WinUI 3 (`Fettah010/winui-3-easy-template`, MIT), a
 production-ready WinUI 3 starter template for .NET 10, 1.0 stable:
 
-- `dotnet new install DevTem.Templates` → `dotnet new devtem-winui`
+- `dotnet new install DevTemWinUI3.Templates` → `dotnet new devtem-winui`
 - MVVM shell (rail/TabView), pages (list-details/datagrid/content-grid/tabbed),
   tray, Velopack updates, localization (en/es/fr), SQLite, diagnostics,
   crash reporting, release pipeline — all behind scaffold flags.
@@ -22,7 +22,7 @@ production-ready WinUI 3 starter template for .NET 10, 1.0 stable:
 
 ## Suggested list entry (one line)
 
-- [DevTem WinUI 3](https://github.com/Fettah010/winui-3-easy-template) — production-ready WinUI 3 starter template (.NET 10): MVVM shell, tray, auto-updates, localization, diagnostics, release pipeline. `dotnet new install DevTem.Templates`.
+- [DevTem WinUI 3](https://github.com/Fettah010/winui-3-easy-template) — production-ready WinUI 3 starter template (.NET 10): MVVM shell, tray, auto-updates, localization, diagnostics, release pipeline. `dotnet new install DevTemWinUI3.Templates`.
 
 ## Checklist before submitting
 

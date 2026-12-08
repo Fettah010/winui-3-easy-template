@@ -1,6 +1,6 @@
 # DevTem template contract
 
-This document is the compatibility contract for the `DevTem.Templates`
+This document is the compatibility contract for the `DevTemWinUI3.Templates`
 package and the two templates it contains:
 
 - `devtem-winui` — a complete WinUI 3 project.
@@ -14,7 +14,7 @@ compatibility decision.
 ## 1. Project template invocation
 
 Install from the repository while developing the template, or install the
-versioned `DevTem.Templates` NuGet package:
+versioned `DevTemWinUI3.Templates` NuGet package:
 
 ```powershell
 dotnet new install .\Templates\Project
@@ -22,6 +22,12 @@ dotnet new devtem-winui -n AcmeDesk --displayName "Acme Desk" `
   --company "Acme" --repo "acme/desk" --scheme "acme://" `
   --tray true --updates true --database true --http true --attribution true
 ```
+
+The 1.1.0 package ID is `DevTemWinUI3.Templates`. The previously published
+`DevTem.Templates` 1.0.0 package remains a separate historical listing; it is
+not renamed or updated by publishing this package. Consumers migrating from
+that listing should uninstall it before installing the new ID to avoid
+duplicate template identities.
 
 The project template uses `identity` `WinUI3.App.TrayUpdatesDb`, group identity
 `WinUI3.App`, source name `DevTemWinUi3`, and short name `devtem-winui`.
@@ -192,7 +198,8 @@ appropriate, updating this contract.
 
 ## 7. Compatibility policy
 
-- Preserve `devtem-winui`, `devtem-page`, `WinUI3.App`, and the package ID.
+- Preserve `devtem-winui`, `devtem-page`, `WinUI3.App`, and
+  `DevTemWinUI3.Templates`.
 - Preserve existing symbol names and defaults when possible.
 - Add symbols rather than changing the meaning of existing symbols.
 - Treat changing a default, removing a generated file, or changing a feature's
