@@ -1,14 +1,12 @@
 # DevTem WinUI 3 starter
 
-> **1.1.0 stable promotion in progress** — reliability and consumer-evidence
-> refresh. The 1.0.0 app remains the latest stable release until the matched
-> NuGet package and app release checks pass. The 1.1.0 package is configured
-> with ID `DevTemWinUI3.Templates`; the previous `DevTem.Templates` 1.0.0 listing
-> stays separate. API and template flags are frozen;
-> new options arrive as new values, never renames. Until the new package is
-> published, install the current stable package with
-> `dotnet new install DevTem.Templates` (this package IS the Visual Studio
-> channel — File → New → Project, no VSIX),
+> **1.1.0 stable app release in progress** — reliability and
+> consumer-evidence refresh. The `DevTemWinUI3.Templates` 1.1.0 package is
+> published and verified; the GitHub stable app release is being finalized.
+> The previous `DevTem.Templates` 1.0.0 listing remains separate. API and
+> template flags are frozen; new options arrive as new values, never renames.
+> Install with `dotnet new install DevTemWinUI3.Templates` (this package IS
+> the Visual Studio channel — File → New → Project, no VSIX),
 > scaffold with `dotnet new devtem-winui`, and ship. Showcase: the screenshots
 > below + the 8-panel tour (`docs/screenshots/demo-tour.png`).
 
@@ -18,7 +16,7 @@
 
 <p align="center">
   <a href="https://github.com/Fettah010/winui-3-easy-template/stargazers"><img src="https://img.shields.io/github/stars/Fettah010/winui-3-easy-template?style=for-the-badge" alt="GitHub Repo stars" /></a>
-  <a href="https://www.nuget.org/packages/DevTem.Templates"><img src="https://img.shields.io/nuget/v/DevTem.Templates?style=for-the-badge&label=NuGet" alt="NuGet package version" /></a>
+  <a href="https://www.nuget.org/packages/DevTemWinUI3.Templates"><img src="https://img.shields.io/nuget/v/DevTemWinUI3.Templates?style=for-the-badge&label=NuGet" alt="NuGet package version" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-67ac09?style=for-the-badge" alt="MIT license" /></a>
 </p>
 
@@ -38,13 +36,13 @@ It is built for teams that want a real app shell instead of a blank canvas: **MV
 ## Install the template
 
 ```powershell
-dotnet new install DevTem.Templates
+dotnet new install DevTemWinUI3.Templates
 ```
 
-The 1.1.0 release will use the new NuGet ID `DevTemWinUI3.Templates`;
-NuGet package IDs cannot be renamed, so `DevTem.Templates` 1.0.0 remains a
-separate listing. Once 1.1.0 is published, uninstall the old ID before
-installing the new one to avoid duplicate template identities.
+The published 1.1.0 package uses the new NuGet ID
+`DevTemWinUI3.Templates`. NuGet package IDs cannot be renamed, so
+`DevTem.Templates` 1.0.0 remains a separate listing. Uninstall the old ID
+before installing the new one to avoid duplicate template identities.
 
 ```powershell
 dotnet new uninstall DevTem.Templates
@@ -135,8 +133,8 @@ the flags, and each scaffold records its picks in a generated
   2027-04-29.
 - The NuGet package metadata and readme use the matched 1.1.0 release line;
   no scaffold flags or defaults changed. The package is configured with the
-  new ID `DevTemWinUI3.Templates`; the old `DevTem.Templates` 1.0.0 listing remains
-  separate.
+  new ID `DevTemWinUI3.Templates`; the old `DevTem.Templates` 1.0.0 listing
+  remains separate.
 
 ## What's new in 1.0.0
 
@@ -315,7 +313,7 @@ Scripts/
 
 - Source: https://github.com/Fettah010/winui-3-easy-template
 - Issues: https://github.com/Fettah010/winui-3-easy-template/issues
-- NuGet: https://www.nuget.org/packages/DevTem.Templates (current stable; 1.1.0 will use `DevTemWinUI3.Templates`)
+- NuGet: https://www.nuget.org/packages/DevTemWinUI3.Templates (1.1.0; `DevTem.Templates` 1.0.0 remains a separate legacy listing)
 
 If you find it useful, please give the repo a star. It helps more than you might think for discoverability, trust, and search visibility.
 

@@ -10,7 +10,7 @@ manual gates below remain open until their listed evidence is recorded.
 | Area | Declared target | Evidence in this review | Limitation |
 | --- | --- | --- | --- |
 | Windows | `net10.0-windows10.0.19041.0`; README minimum is Windows 10 build 19041 | Automated checks run on Windows 11 Pro build 26300 | The minimum Windows build has not been runtime-tested here |
-| x64 | Configured and the primary release runtime | Windows App SDK 2.7.0 Debug build passed with 0 warnings/errors; unit tests passed (391 passed, 1 skipped); UI smoke passed (9 passed, 1 skipped); NuGet candidate generated-project tests passed (365 passed, 9 skipped) | Validation is on this Windows 11 host using SDK 11.0.100; .NET 10 GitHub Actions validation is pending |
+| x64 | Configured and the primary release runtime | Windows App SDK 2.7.0 Debug build passed with 0 warnings/errors; unit tests passed (391 passed, 1 skipped); UI smoke passed (9 passed, 1 skipped); public NuGet consumer generated-project tests passed (365 passed, 9 skipped); main .NET 10 matrix and weight gate passed | Runtime validation is on this Windows 11 host; minimum Windows version and ARM64 runtime remain untested |
 | x86 | Configured in the project and solution | Windows App SDK 2.7.0 Debug build passed with 0 warnings/errors | Runtime not tested |
 | ARM64 | Configured in the project and solution | Windows App SDK 2.7.0 Debug build passed with 0 warnings/errors | No ARM64 device or runtime validation was available |
 | .NET | .NET 10 target | App and generated project target .NET 10 | This machine used SDK 11.0.100; the .NET 10 SDK itself was not installed |
@@ -43,7 +43,7 @@ vulnerable packages; this does not replace runtime or servicing checks.
 
 | Path | Evidence level | Remaining limit |
 | --- | --- | --- |
-| NuGet `DevTemWinUI3.Templates` / `dotnet new` | The 1.0.0 `DevTem.Templates` listing remains historical; the new 1.1.0 package ID is not yet published. Local pack, install, scaffold, build, and tests passed under the new ID on Windows App SDK 2.7.0 | Visual Studio's New Project presentation is a separate manual check |
+| NuGet `DevTemWinUI3.Templates` / `dotnet new` | Public 1.1.0 package page and version index verified; installed from NuGet, scaffolded, built with 0 warnings/errors, and generated tests passed (365 passed, 9 skipped). `DevTem.Templates` 1.0.0 remains a separate historical listing. | Visual Studio's New Project presentation is a separate manual check |
 | GitHub template | Full 22-combination matrix and mirror parity (248 files) passed on Windows App SDK 2.7.0 | The generated app owner maintains their copy; template updates do not flow into it automatically |
 | Portable / Velopack | x64 installer and stable feed were published for 1.0.0 | A fresh install, update, rollback, and uninstall lifecycle was not repeated for this candidate |
 | `--updates basic` / `none` | Scaffold and build paths are covered by the template matrix | No live GitHub-feed update was exercised in this review |

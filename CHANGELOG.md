@@ -4,14 +4,16 @@ All notable changes to DevTem-WinUI 3. `release.yml` sources the GitHub
 release notes from the matching section below (falls back to a stub when
 the version is missing, and fails when the tag disagrees with the csproj).
 
-## [1.1.0] - Unreleased
+## [1.1.0] - 2026-12-08
 
 Reliability, consumer-evidence, and framework-servicing refresh. The
 Windows App SDK runtime dependency changed; no app-source features, scaffold
 flags, or defaults changed.
 
-The beta release remains available as historical prerelease artifacts. The
-stable app tag follows successful NuGet publication and consumer verification.
+The stable app release preserves the existing beta as historical prerelease
+artifacts. The NuGet template package is published as
+`DevTemWinUI3.Templates`; the earlier `DevTem.Templates` `1.0.0` package
+remains a separate listing.
 
 ### Upgraded
 
@@ -39,6 +41,13 @@ stable app tag follows successful NuGet publication and consumer verification.
 - UI smoke passed (9 passed, 1 skipped) when run separately from the matrix.
 - NuGet `1.1.0` candidate installed, scaffolded, and built with 0 warnings and
   0 errors; generated-project tests passed (365 passed, 9 skipped).
+- Public NuGet `DevTemWinUI3.Templates` `1.1.0` package page and version index
+  verified; public-package consumer build passed with 0 warnings/errors and
+  generated tests passed (365 passed, 9 skipped).
+- Main .NET 10 matrix and publish-weight gate passed in
+  [run 47960634259](https://github.com/Fettah010/winui-3-easy-template/actions/runs/47960634259);
+  the package publish and OIDC push passed in
+  [run 47967106539](https://github.com/Fettah010/winui-3-easy-template/actions/runs/47967106539).
 - MSIX staging dry-run and validation passed with a test publisher; publish
   weight is 291.4 MB (+8.7% vs. the 268.2 MB baseline), within the existing
   10% jump gate.
@@ -47,9 +56,6 @@ stable app tag follows successful NuGet publication and consumer verification.
 
 ### Remaining validation
 
-- GitHub Actions validation with the workflow's .NET 10 SDK and the stable
-  tag-triggered release workflows are required release gates. Local
-  validation used SDK `11.0.100` and does not replace them.
 - Windows 10 runtime, Narrator, high-contrast, 200% scaling, Visual Studio New
   Project screenshots, production-signing WACK, and packaged install/update/
   uninstall remain manual evidence items. See [`docs/support.md`](docs/support.md).
