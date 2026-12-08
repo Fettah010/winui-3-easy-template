@@ -18,9 +18,15 @@
   exact `DevTemWinUI3.Templates` glob. The prior
   [publish run 47937249077](https://github.com/Fettah010/winui-3-easy-template/actions/runs/47937249077)
   emitted the wrong legacy ID and both push routes returned 403. The updated
-  source is not yet committed or pushed, so fresh CI and NuGet publication
-  remain pending. Do not create the stable app tag until the new package is
-  published and public consumer validation passes.
+  change is committed as `5216c75fc167db30dddf5e5a6e6cbd2d8e0eb94c` and
+  pushed to `main`; fresh CI
+  [47960634259](https://github.com/Fettah010/winui-3-easy-template/actions/runs/47960634259)
+  passed its full matrix and weight gate. Dispatching `templates-publish.yml`
+  was blocked by GitHub API HTTP 403 for the active CLI account
+  `comeditor7-png` ("Must have admin rights to Repository"). The NuGet publish
+  workflow has not run, and the package remains unpublished. Do not create
+  the stable app tag until the package is published and public consumer
+  validation passes.
 - **Prior candidate validation (2026-12-07):** Stable remains app `1.0.0` and NuGet template
   `1.0.0`. The app beta `v1.1.0-beta` is published on GitHub and marked as a
   prerelease; the matching `templates-v1.1.0` tag exists, but NuGet package
@@ -47,11 +53,11 @@
   minimum-runtime, Narrator, high-contrast/200% scaling, production-signed
   WACK, and packaged lifecycle evidence remain manual and are dispositioned
   in `docs/support.md`.
-- **Next:** commit and push the validated package-ID update, wait for fresh
-  main CI, then dispatch the NuGet publish workflow for
-  `DevTemWinUI3.Templates` `1.1.0`. Verify the public package with an isolated
-  consumer before updating the README's stable install path or creating the
-  plain `v1.1.0` app tag. Track the remaining gates in
+- **Next:** have an account with repository admin rights dispatch the NuGet
+  publish workflow for `DevTemWinUI3.Templates` `1.1.0` (or grant those
+  rights to the active CLI identity). Verify the public package with an
+  isolated consumer before updating the README's stable install path or
+  creating the plain `v1.1.0` app tag. Track the remaining gates in
   [the v1.1.0 stable release plan](V1.1.0-STABLE-RELEASE-PLAN.md).
 - **Historical session (2026-10-30):** created `docs/ROADMAP.md` as the
   authoritative staged plan from v1.1.0 through v2.0.0; removed superseded
