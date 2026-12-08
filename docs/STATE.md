@@ -5,31 +5,31 @@
 > the session (goal, tree, CI, next). Conventions live in `AGENTS.md`;
 > this file holds only **current facts**.
 
-- **Current (2026-12-08):** Stable remains app `1.0.0` and the legacy NuGet
-  package `DevTem.Templates` `1.0.0`. The selected 1.1.0 package ID is
-  `DevTemWinUI3.Templates`, a new listing; the old ID remains separate. The
-  local package-ID update passed x64 Debug build (0 warnings/errors), unit
-  tests (391 passed, 1 skipped), mirror parity (248 files), and the full
-  scaffold matrix. Local pack metadata confirmed the new ID and version
-  `1.1.0`; isolated install/scaffold/build and generated tests passed
-  (365 passed, 9 skipped). Workflow YAML/PowerShell checks passed. The active
-  Trusted Publishing policy screenshot shows owner `fettahDev`, the correct
-  repository/workflow, permission to push new packages and versions, and the
-  exact `DevTemWinUI3.Templates` glob. The prior
-  [publish run 47937249077](https://github.com/Fettah010/winui-3-easy-template/actions/runs/47937249077)
-  emitted the wrong legacy ID and both push routes returned 403. The updated
-  change is committed as `5216c75fc167db30dddf5e5a6e6cbd2d8e0eb94c` and
-  pushed to `main`; fresh CI
-  [47960634259](https://github.com/Fettah010/winui-3-easy-template/actions/runs/47960634259)
-  passed its full matrix and weight gate. Dispatching `templates-publish.yml`
-  with repository-owner account `Fettah010` succeeded:
-  [run 47967106539](https://github.com/Fettah010/winui-3-easy-template/actions/runs/47967106539)
-  packed and smoke-tested `DevTemWinUI3.Templates` `1.1.0`, exchanged the
-  Trusted Publishing OIDC token, and NuGet accepted the push. The public
-  package index and page are now live. An isolated install from public NuGet
-  scaffolded and built the consumer with 0 warnings/errors; tests passed
-  (365 passed, 9 skipped). The stable app tag and `stable` branch update are
-  the remaining release gates; beta refs remain unchanged.
+- **Current (2026-12-08):** DevTem-WinUI 3 `1.1.0` is published as the
+  official stable app release at
+  [`v1.1.0`](https://github.com/Fettah010/winui-3-easy-template/releases/tag/v1.1.0),
+  targeting commit `ca25d0c04e2b51af81225cba6551fa817b26b893`; the release is
+  not a prerelease and includes the stable Velopack assets and feeds. Tag
+  workflow [48057735217](https://github.com/Fettah010/winui-3-easy-template/actions/runs/48057735217)
+  passed both jobs. Its dual-track Store/MSIX job skipped packaging because
+  `DEVTEM_MSIX_PUBLISHER` is unset; no production-signed MSIX/WACK evidence is
+  claimed.   `stable` points to the tag commit; the final documentation closeout adds
+  only release-record updates on `main`. `beta`, `v1.1.0-beta`, and
+  `templates-v1.1.0` remain at
+  `2158fded9792487df119054b2dd75139ae44a5f5`.
+  Main CI [48054171065](https://github.com/Fettah010/winui-3-easy-template/actions/runs/48054171065)
+  passed its full matrix and weight gate on the release commit.
+  `DevTemWinUI3.Templates` `1.1.0` is public and consumer-validated; the
+  separate legacy `DevTem.Templates` `1.0.0` listing remains. Trusted
+  Publishing succeeded in
+  [run 47967106539](https://github.com/Fettah010/winui-3-easy-template/actions/runs/47967106539);
+  isolated public-package install/scaffold/build passed with 0 warnings and
+  errors, and generated tests passed (365 passed, 9 skipped). Local x64 Debug
+  build passed with 0 warnings/errors; unit tests passed (391 passed, 1
+  skipped); mirror parity (248 files) and the full scaffold matrix passed.
+  Windows 10 minimum-runtime, Narrator, high-contrast/200% scaling, Visual
+  Studio New Project presentation, production-signed WACK, and packaged
+  lifecycle evidence remain manual, as documented in `docs/support.md`.
 - **Prior candidate validation (2026-12-07):** Stable remains app `1.0.0` and NuGet template
   `1.0.0`. The app beta `v1.1.0-beta` is published on GitHub and marked as a
   prerelease; the matching `templates-v1.1.0` tag exists, but NuGet package
@@ -56,11 +56,10 @@
   minimum-runtime, Narrator, high-contrast/200% scaling, production-signed
   WACK, and packaged lifecycle evidence remain manual and are dispositioned
   in `docs/support.md`.
-- **Next:** finalize the release-facing docs, tag the validated stable app
-  commit as `v1.1.0`, wait for the tag-triggered release and MSIX workflows,
-  then advance `stable` with a lease-guarded update. Preserve `beta` and all
-  beta artifacts. Track the remaining gates in
-  [the v1.1.0 stable release plan](V1.1.0-STABLE-RELEASE-PLAN.md).
+- **Next:** no stable-release publication steps remain. Preserve the beta
+  artifacts and keep the manual validation limitations visible; track any
+  follow-up evidence in [`docs/support.md`](support.md) and the
+  [v1.1.0 stable release record](V1.1.0-STABLE-RELEASE-PLAN.md).
 - **Historical session (2026-10-30):** created `docs/ROADMAP.md` as the
   authoritative staged plan from v1.1.0 through v2.0.0; removed superseded
   `V0.1.0-ADVANCED-PLAN.md` through `V1.0-ADVANCED-PLAN.md`. Baseline build

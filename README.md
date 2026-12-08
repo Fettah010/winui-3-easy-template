@@ -1,10 +1,11 @@
 # DevTem WinUI 3 starter
 
-> **1.1.0 stable app release in progress** — reliability and
-> consumer-evidence refresh. The `DevTemWinUI3.Templates` 1.1.0 package is
-> published and verified; the GitHub stable app release is being finalized.
-> The previous `DevTem.Templates` 1.0.0 listing remains separate. API and
-> template flags are frozen; new options arrive as new values, never renames.
+> **DevTem-WinUI 3 1.1.0 is released on the stable channel** — [GitHub
+> release](https://github.com/Fettah010/winui-3-easy-template/releases/tag/v1.1.0)
+> and [`DevTemWinUI3.Templates` 1.1.0 on NuGet](https://www.nuget.org/packages/DevTemWinUI3.Templates).
+> The earlier `v1.1.0-beta` remains a historical prerelease, and the previous
+> `DevTem.Templates` 1.0.0 listing remains separate. API and template flags
+> are frozen; new options arrive as new values, never renames.
 > Install with `dotnet new install DevTemWinUI3.Templates` (this package IS
 > the Visual Studio channel — File → New → Project, no VSIX),
 > scaffold with `dotnet new devtem-winui`, and ship. Showcase: the screenshots
