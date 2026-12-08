@@ -22,11 +22,15 @@
   pushed to `main`; fresh CI
   [47960634259](https://github.com/Fettah010/winui-3-easy-template/actions/runs/47960634259)
   passed its full matrix and weight gate. Dispatching `templates-publish.yml`
-  was blocked by GitHub API HTTP 403 for the active CLI account
-  `comeditor7-png` ("Must have admin rights to Repository"). The NuGet publish
-  workflow has not run, and the package remains unpublished. Do not create
-  the stable app tag until the package is published and public consumer
-  validation passes.
+  with repository-owner account `Fettah010` succeeded:
+  [run 47967106539](https://github.com/Fettah010/winui-3-easy-template/actions/runs/47967106539)
+  packed and smoke-tested `DevTemWinUI3.Templates` `1.1.0`, exchanged the
+  Trusted Publishing OIDC token, and NuGet accepted the push. However, the
+  public NuGet version index, package download endpoint, search API, and
+  package page still returned 404 after ten minutes. Public consumer
+  validation is blocked on NuGet indexing/availability; do not retry the
+  immutable version or create the stable app tag until the package is
+  publicly visible and consumer validation passes.
 - **Prior candidate validation (2026-12-07):** Stable remains app `1.0.0` and NuGet template
   `1.0.0`. The app beta `v1.1.0-beta` is published on GitHub and marked as a
   prerelease; the matching `templates-v1.1.0` tag exists, but NuGet package
@@ -53,11 +57,11 @@
   minimum-runtime, Narrator, high-contrast/200% scaling, production-signed
   WACK, and packaged lifecycle evidence remain manual and are dispositioned
   in `docs/support.md`.
-- **Next:** have an account with repository admin rights dispatch the NuGet
-  publish workflow for `DevTemWinUI3.Templates` `1.1.0` (or grant those
-  rights to the active CLI identity). Verify the public package with an
-  isolated consumer before updating the README's stable install path or
-  creating the plain `v1.1.0` app tag. Track the remaining gates in
+- **Next:** verify the accepted NuGet push has propagated to the public
+  package index, then install `DevTemWinUI3.Templates` `1.1.0` in an isolated
+  consumer and build/test it. Only after that, update the README's stable
+  install path and proceed toward the plain `v1.1.0` app tag. Track the
+  remaining gates in
   [the v1.1.0 stable release plan](V1.1.0-STABLE-RELEASE-PLAN.md).
 - **Historical session (2026-10-30):** created `docs/ROADMAP.md` as the
   authoritative staged plan from v1.1.0 through v2.0.0; removed superseded
